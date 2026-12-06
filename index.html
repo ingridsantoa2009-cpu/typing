@@ -1,386 +1,226 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#090909">
-
-    <title>Meu Player</title>
-
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Sua biblioteca musical particular.">
+  <title>Meu Player</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <div class="app-shell">
-
-        <aside class="sidebar">
-
-            <div class="brand">
-                <span class="brand-mark">♫</span>
-                <span>MEU PLAYER</span>
-            </div>
-
-            <nav class="main-nav">
-
-                <button class="nav-btn active" data-view="home">
-                    ⌂ <span>Início</span>
-                </button>
-
-                <button class="nav-btn" data-view="search">
-                    ⌕ <span>Buscar</span>
-                </button>
-
-                <button class="nav-btn" data-view="library">
-                    ▤ <span>Sua biblioteca</span>
-                </button>
-
-                <button class="nav-btn" data-view="favorites">
-                    ♡ <span>Favoritas</span>
-                </button>
-
-            </nav>
-
-            <div class="side-section">
-
-                <div class="side-heading">SUA COLEÇÃO</div>
-
-                <button id="newPlaylistBtn" class="create-playlist">
-                    ＋ Criar playlist
-                </button>
-
-                <div id="playlistList" class="playlist-list"></div>
-
-            </div>
-
-            <div class="sidebar-note">
-                Sua música. Do seu jeito.
-            </div>
-
-        </aside>
-
-
-        <main class="main-area">
-
-            <header class="topbar">
-
-                <div class="top-arrows">
-                    <button>‹</button>
-                    <button>›</button>
-                </div>
-
-                <div class="top-actions">
-
-                    <span class="connection">
-                        <i></i>
-                        Biblioteca neste dispositivo
-                    </span>
-
-                    <label class="import-btn">
-
-                        ＋ Adicionar músicas
-
-                        <input
-                            id="fileInput"
-                            type="file"
-                            accept="audio/mpeg,audio/mp3,.mp3"
-                            multiple
-                            hidden
-                        >
-
-                    </label>
-
-                </div>
-
-            </header>
-
-
-            <section class="content">
-
-                <!-- INÍCIO -->
-
-                <div id="homeView" class="view active">
-
-                    <div class="hero">
-
-                        <div class="eyebrow">
-                            SEU ESPAÇO MUSICAL
-                        </div>
-
-                        <h1>
-                            Uma biblioteca<br>
-                            <em>só sua.</em>
-                        </h1>
-
-                        <p>
-                            Adicione suas músicas e ouça mesmo
-                            quando estiver sem internet.
-                        </p>
-
-                        <button class="primary-btn" id="heroImportBtn">
-                            ＋ Adicionar músicas
-                        </button>
-
-                    </div>
-
-
-                    <div class="section-head">
-
-                        <div>
-                            <div class="eyebrow">
-                                OUÇA NOVAMENTE
-                            </div>
-
-                            <h2>Adicionadas recentemente</h2>
-                        </div>
-
-                        <button class="text-btn" data-goto="library">
-                            Ver biblioteca
-                        </button>
-
-                    </div>
-
-
-                    <div id="recentGrid" class="music-grid"></div>
-
-
-                    <div class="empty-state" id="homeEmpty">
-
-                        <div class="empty-icon">♫</div>
-
-                        <h3>Sua coleção começa aqui</h3>
-
-                        <p>
-                            Adicione arquivos MP3 para montar
-                            sua biblioteca particular.
-                        </p>
-
-                        <button class="primary-btn" id="emptyImportBtn">
-                            Escolher músicas
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-                <!-- BUSCAR -->
-
-                <div id="searchView" class="view">
-
-                    <div class="eyebrow">
-                        ENCONTRE SUA MÚSICA
-                    </div>
-
-                    <h1 class="page-title">Buscar</h1>
-
-                    <input
-                        id="searchInput"
-                        class="search-input"
-                        type="search"
-                        placeholder="O que você quer ouvir?"
-                    >
-
-                    <div id="searchResults" class="track-list"></div>
-
-                </div>
-
-
-                <!-- BIBLIOTECA -->
-
-                <div id="libraryView" class="view">
-
-                    <div class="eyebrow">
-                        SUA COLEÇÃO PARTICULAR
-                    </div>
-
-                    <h1 class="page-title">
-                        Sua biblioteca
-                    </h1>
-
-                    <p class="subtle">
-                        Suas músicas ficam guardadas nos dados
-                        privados deste aplicativo.
-                    </p>
-
-                    <div id="libraryTracks" class="track-list"></div>
-
-                    <div class="empty-state compact" id="libraryEmpty">
-
-                        <h3>Nenhuma música por enquanto</h3>
-
-                        <p>
-                            Use Adicionar músicas para importar seus MP3.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- FAVORITAS -->
-
-                <div id="favoritesView" class="view">
-
-                    <div class="eyebrow">
-                        AS QUE VOCÊ MAIS GOSTA
-                    </div>
-
-                    <h1 class="page-title">
-                        Favoritas ♡
-                    </h1>
-
-                    <div id="favoriteTracks" class="track-list"></div>
-
-                    <div class="empty-state compact" id="favoritesEmpty">
-
-                        <h3>Suas favoritas aparecerão aqui</h3>
-
-                        <p>
-                            Toque no coração de uma música para
-                            guardá-la nesta lista.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- PLAYLIST -->
-
-                <div id="playlistView" class="view">
-
-                    <div class="eyebrow">
-                        SUA PLAYLIST
-                    </div>
-
-                    <h1 class="page-title" id="playlistTitle">
-                        Playlist
-                    </h1>
-
-                    <div id="playlistTracks" class="track-list"></div>
-
-                    <div class="empty-state compact" id="playlistEmpty">
-
-                        <h3>Playlist vazia</h3>
-
-                        <p>
-                            Adicione músicas usando o menu de cada faixa.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        </main>
-
+  <main class="app">
+
+    <header class="mobile-top">
+      <button class="profile-dot" aria-label="Perfil">I</button>
+      <div class="filter-chips">
+        <button class="chip selected" data-filter="all">Tudo</button>
+        <button class="chip outline" data-filter="recap">Retrospectiva</button>
+        <button class="chip" data-filter="music">Músicas</button>
+        <button class="chip" data-filter="podcasts">Podcasts</button>
+        <button class="chip" data-filter="audio">Áudios</button>
+      </div>
+    </header>
+
+    <header class="desktop-top">
+      <div class="brand"><span>♫</span> MEU PLAYER</div>
+      <div class="desktop-actions">
+        <button class="pill-action" data-view="search">⌕ Buscar</button>
+        <label class="add-music">
+          ＋ Adicionar músicas
+          <input id="fileInput" type="file" accept="audio/*,.mp3" multiple hidden>
+        </label>
+      </div>
+    </header>
+
+    <section class="page active" id="homePage">
+
+      <div class="mobile-quick" id="quickAccess"></div>
+
+      <section class="home-section" id="recentSection">
+        <div class="section-title-row">
+          <h2>Seus mixes mais ouvidos</h2>
+          <button class="see-all" data-view="library">Ver tudo</button>
+        </div>
+        <div class="horizontal-cards" id="mixCards"></div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-title-row">
+          <h2>Álbuns com as músicas que você adora</h2>
+        </div>
+        <div class="horizontal-cards" id="albumCards"></div>
+      </section>
+
+      <section class="home-section listening-section">
+        <p class="muted-intro">Participe de uma sessão com base nos seus gostos musicais</p>
+        <h2>Ouvir</h2>
+        <div class="listening-list" id="listeningList"></div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-title-row">
+          <h2>Recomendado para hoje</h2>
+        </div>
+        <div class="horizontal-cards" id="recommendedCards"></div>
+      </section>
+
+      <section class="home-section">
+        <div class="section-title-row">
+          <h2>Sua biblioteca em destaque</h2>
+        </div>
+        <div class="horizontal-cards" id="libraryCards"></div>
+      </section>
+
+      <section class="empty-home" id="emptyHome">
+        <div class="empty-note">♫</div>
+        <h2>Vamos colocar música nisso?</h2>
+        <p>Adicione seus arquivos MP3 e monte sua própria experiência musical.</p>
+        <label class="add-music large-add">
+          ＋ Adicionar músicas
+          <input id="emptyFileInput" type="file" accept="audio/*,.mp3" multiple hidden>
+        </label>
+      </section>
+    </section>
+
+    <section class="page" id="searchPage">
+      <h1 class="page-heading">Buscar</h1>
+      <input id="searchInput" class="search-field" type="search" placeholder="O que você quer ouvir?">
+      <div id="searchResults" class="track-list"></div>
+      <div class="empty-message" id="searchEmpty">
+        Pesquise por uma música ou artista da sua biblioteca.
+      </div>
+    </section>
+
+    <section class="page" id="libraryPage">
+      <div class="library-heading">
+        <div>
+          <p class="kicker">SUA COLEÇÃO</p>
+          <h1 class="page-heading">Sua Biblioteca</h1>
+        </div>
+        <label class="round-add">
+          ＋
+          <input id="libraryFileInput" type="file" accept="audio/*,.mp3" multiple hidden>
+        </label>
+      </div>
+
+      <div class="library-tabs">
+        <button class="library-tab active" data-library-filter="all">Tudo</button>
+        <button class="library-tab" data-library-filter="songs">Músicas</button>
+        <button class="library-tab" data-library-filter="favorites">Favoritas</button>
+        <button class="library-tab" data-library-filter="playlists">Playlists</button>
+      </div>
+
+      <div id="libraryContent"></div>
+      <div class="empty-message" id="libraryEmpty">
+        Sua biblioteca ainda está vazia. Adicione seus primeiros MP3.
+      </div>
+    </section>
+
+    <section class="page" id="playlistPage">
+      <button class="back-button" data-view="library">‹ Biblioteca</button>
+      <p class="kicker">SUA PLAYLIST</p>
+      <h1 class="page-heading" id="playlistTitle">Playlist</h1>
+
+      <div class="playlist-actions">
+        <button class="play-large" id="playlistPlay">▶ Reproduzir</button>
+        <button class="round-add" id="addPlaylistTrack" title="Adicionar músicas">＋</button>
+      </div>
+
+      <div id="playlistTracks" class="track-list"></div>
+      <div class="empty-message" id="playlistEmpty">
+        Adicione músicas a esta playlist.
+      </div>
+    </section>
+
+    <section class="page" id="favoritesPage">
+      <p class="kicker">SUA SELEÇÃO</p>
+      <h1 class="page-heading">Músicas curtidas</h1>
+      <div id="favoriteTracks" class="track-list"></div>
+      <div class="empty-message" id="favoritesEmpty">
+        As músicas que você favoritar vão aparecer aqui.
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="mini-player" id="miniPlayer">
+    <div class="mini-progress" id="miniProgress"></div>
+    <div class="mini-cover" id="miniCover">♫</div>
+
+    <div class="mini-info">
+      <strong id="currentTitle">Escolha uma música</strong>
+      <span id="currentArtist">Sua biblioteca</span>
     </div>
 
+    <button class="mini-icon" id="miniFavorite" aria-label="Favoritar">＋</button>
+    <button class="mini-play" id="playBtn" aria-label="Reproduzir">▶</button>
+  </aside>
 
-    <!-- PLAYER INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="bottom-item active" data-view="home">
+      <span class="bottom-icon">⌂</span>
+      <span>Início</span>
+    </button>
 
-    <footer class="player">
+    <button class="bottom-item" data-view="search">
+      <span class="bottom-icon search-icon">⌕</span>
+      <span>Buscar</span>
+    </button>
 
-        <div class="now-playing">
+    <button class="bottom-item" data-view="library">
+      <span class="bottom-icon">▥</span>
+      <span>Sua Biblioteca</span>
+    </button>
 
-            <div class="cover small-cover" id="currentCover">
-                ♫
-            </div>
+    <button class="bottom-item" data-view="favorites">
+      <span class="bottom-icon">♡</span>
+      <span>Favoritas</span>
+    </button>
 
-            <div class="now-text">
+    <button class="bottom-item" id="createPlaylistNav">
+      <span class="bottom-icon">＋</span>
+      <span>Criar</span>
+    </button>
+  </nav>
 
-                <strong id="currentTitle">
-                    Escolha uma música
-                </strong>
+  <div class="desktop-player">
+    <div class="desktop-track">
+      <div class="mini-cover">♫</div>
+      <div>
+        <strong id="desktopTitle">Escolha uma música</strong>
+        <span id="desktopArtist">Sua biblioteca</span>
+      </div>
+      <button id="desktopFavorite">♡</button>
+    </div>
 
-                <span id="currentArtist">
-                    Sua biblioteca
-                </span>
+    <div class="desktop-controls">
+      <div class="control-buttons">
+        <button id="shuffleBtn" title="Aleatório">⤨</button>
+        <button id="prevBtn" title="Anterior">|‹</button>
+        <button class="desktop-play" id="desktopPlay">▶</button>
+        <button id="nextBtn" title="Próxima">›|</button>
+        <button id="repeatBtn" title="Repetir">↻</button>
+      </div>
 
-            </div>
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="seekBar" type="range" min="0" max="1000" value="0">
+        <span id="duration">0:00</span>
+      </div>
+    </div>
 
-            <button id="currentFavorite" class="icon-btn">
-                ♡
-            </button>
+    <div class="desktop-volume">
+      ♫
+      <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </div>
 
-        </div>
+  <audio id="audio" preload="metadata"></audio>
 
+  <div id="toast" class="toast"></div>
 
-        <div class="player-center">
-
-            <div class="controls">
-
-                <button id="shuffleBtn" class="control-btn">
-                    ⤨
-                </button>
-
-                <button id="prevBtn" class="control-btn">
-                    |‹
-                </button>
-
-                <button id="playBtn" class="play-btn">
-                    ▶
-                </button>
-
-                <button id="nextBtn" class="control-btn">
-                    ›|
-                </button>
-
-                <button id="repeatBtn" class="control-btn">
-                    ↻
-                </button>
-
-            </div>
-
-
-            <div class="progress-row">
-
-                <span id="currentTime">0:00</span>
-
-                <input
-                    id="seekBar"
-                    type="range"
-                    min="0"
-                    max="1000"
-                    value="0"
-                >
-
-                <span id="duration">0:00</span>
-
-            </div>
-
-        </div>
-
-
-        <div class="player-right">
-
-            <span>♫</span>
-
-            <input
-                id="volumeBar"
-                type="range"
-                min="0"
-                max="1"
-                step="0.01"
-                value="0.8"
-            >
-
-        </div>
-
-    </footer>
-
-
-    <audio id="audio" preload="metadata"></audio>
-
-    <div id="toast" class="toast"></div>
-
-    <script src="app.js"></script>
-
+  <script src="app.js"></script>
 </body>
-
 </html>

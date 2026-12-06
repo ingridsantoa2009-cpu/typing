@@ -1,76 +1,63 @@
-const CACHE_NAME = "meu-player-shell-v1";
+const CACHE_NAME = "meu-player-shell-v2";
 
 const FILES = [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./app.js",
-    "./manifest.json",
-    "./icons/icon.svg"
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./manifest.json",
+  "./icons/icon.svg"
 ];
 
 self.addEventListener("install", event => {
 
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES);
-        })
-    );
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => {
+      return cache.addAll(FILES);
+    })
+  );
 
-    self.skipWaiting();
-
+  self.skipWaiting();
 });
-
 
 self.addEventListener("activate", event => {
 
-    event.waitUntil(
+  event.waitUntil(
+    caches.keys().then(keys => {
+      return Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      );
+    })
+  );
 
-        caches.keys().then(keys => {
-
-            return Promise.all(
-                keys
-                    .filter(key => key !== CACHE_NAME)
-                    .map(key => caches.delete(key))
-            );
-
-        })
-
-    );
-
-    self.clients.claim();
-
+  self.clients.claim();
 });
-
 
 self.addEventListener("fetch", event => {
 
-    if (event.request.method !== "GET") return;
+  if (event.request.method !== "GET") return;
 
-    const url = new URL(event.request.url);
+  const url = new URL(event.request.url);
 
-    if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin) return;
 
-    event.respondWith(
+  event.respondWith(
+    caches.match(event.request).then(cached => {
 
-        caches.match(event.request).then(cached => {
+      if (cached) return cached;
 
-            if (cached) return cached;
+      return fetch(event.request).then(response => {
 
-            return fetch(event.request).then(response => {
+        const copy = response.clone();
 
-                const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => {
+          cache.put(event.request, copy);
+        });
 
-                caches.open(CACHE_NAME).then(cache => {
-                    cache.put(event.request, copy);
-                });
-
-                return response;
-
-            });
-
-        })
-
-    );
-
+        return response;
+      });
+    })
+  );
 });

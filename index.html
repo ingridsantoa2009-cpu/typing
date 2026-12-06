@@ -1,311 +1,386 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<title>Surpresa 🎁</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body{
-    margin:0;
-    font-family:Arial, sans-serif;
-    overflow:hidden;
-    background:#e6f0ff;
-}
+    <meta name="theme-color" content="#090909">
 
-/* ===== TELA INICIAL ===== */
-#tela{
-    position:fixed;
-    width:100%;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-}
+    <title>Meu Player</title>
 
-#presente{
-    width:120px;
-    margin-bottom:20px;
-}
-
-#mensagem{
-    font-size:22px;
-    text-align:center;
-}
-
-#barra{
-    width:250px;
-    height:12px;
-    background:#ccc;
-    margin-top:20px;
-    border-radius:10px;
-}
-
-#progresso{
-    height:100%;
-    width:0%;
-    background:#4da6ff;
-    border-radius:10px;
-}
-
-/* ===== POPUPS ===== */
-.popup{
-    position:absolute;
-    width:260px;
-    background:white;
-    border:1px solid #999;
-    box-shadow:0 0 10px rgba(0,0,0,0.3);
-    padding:10px;
-    font-size:14px;
-}
-
-.top-left{ top:5%; left:5%; }
-.top-right{ top:5%; right:5%; }
-.bottom-left{ bottom:5%; left:5%; }
-.bottom-right{ bottom:5%; right:5%; }
-.center{ top:40%; left:40%; }
-
-.popup h3{
-    margin:0;
-    font-size:14px;
-    background:#f0f0f0;
-    padding:5px;
-}
-
-/* ===== HACK ===== */
-#hack{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:#020000;
-    color:#ff2b2b;
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-}
-
-#timerFinal{
-    font-size:100px;
-    color:red;
-}
-
-/* ===== POPUPS FINAIS MAIS SINISTROS ===== */
-.popupFinal{
-    position:absolute;
-    width:240px;
-    background:#0a0000;
-    border:3px solid red;
-    box-shadow:0 0 25px red;
-    color:white;
-    padding:12px;
-    font-size:13px;
-    animation:tremer 0.08s infinite;
-}
-
-/* TREMER MAIS FORTE */
-@keyframes tremer{
-    0%{transform:translate(0,0);}
-    25%{transform:translate(4px,-4px);}
-    50%{transform:translate(-4px,4px);}
-    75%{transform:translate(4px,4px);}
-    100%{transform:translate(0,0);}
-}
-
-/* ===== RESET ===== */
-#resetando{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:black;
-    color:white;
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-}
-
-/* ===== FINAL ENGRAÇADO ===== */
-#final{
-    position:fixed;
-    width:100%;
-    height:100%;
-    background:#e6f0ff;
-    display:none;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    font-size:40px;
-    text-align:center;
-}
-
-/* ANIMAÇÃO DO TEXTO */
-@keyframes bounce{
-    0%{transform:scale(1);}
-    50%{transform:scale(1.2);}
-    100%{transform:scale(1);}
-}
-
-#final h1{
-    animation:bounce 1s infinite;
-}
-
-/* HEHE BOY */
-#hehe{
-    font-size:60px;
-    margin-top:20px;
-    animation:spin 2s infinite linear;
-}
-
-@keyframes spin{
-    from{transform:rotate(0);}
-    to{transform:rotate(360deg);}
-}
-
-</style>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- INÍCIO -->
-<div id="tela">
-    <img id="presente" src="https://cdn-icons-png.flaticon.com/512/869/869636.png">
-    <div id="mensagem">Preparando algo especial...</div>
-    <div id="barra"><div id="progresso"></div></div>
-</div>
+    <div class="app-shell">
 
-<!-- HACK -->
-<div id="hack">
-    <h2>⚠ SISTEMA COMPROMETIDO</h2>
-    <p>Todos os arquivos serão apagados</p>
-    <div id="timerFinal">00:10</div>
-</div>
+        <aside class="sidebar">
 
-<!-- RESET -->
-<div id="resetando">
-    <h2>Resetando o sistema...</h2>
-</div>
+            <div class="brand">
+                <span class="brand-mark">♫</span>
+                <span>MEU PLAYER</span>
+            </div>
 
-<!-- FINAL -->
-<div id="final">
-    <h1>HAHAHAHAHHAHAHAHAHAHAHAHAHAHAHAHAHA BOBÃO </h1>
-    <div id="hehe">😉</div>
-</div>
+            <nav class="main-nav">
 
-<script>
+                <button class="nav-btn active" data-view="home">
+                    ⌂ <span>Início</span>
+                </button>
 
-/* CARREGAMENTO */
-let progresso = 0;
-let load = setInterval(()=>{
-    progresso += Math.random()*10;
-    document.getElementById("progresso").style.width = progresso + "%";
+                <button class="nav-btn" data-view="search">
+                    ⌕ <span>Buscar</span>
+                </button>
 
-    if(progresso >= 100){
-        clearInterval(load);
-        document.getElementById("mensagem").innerHTML =
-        "💙 eu preparei isso com carinho pra você...";
-        setTimeout(iniciarLeves, 5000);
-    }
-},400);
+                <button class="nav-btn" data-view="library">
+                    ▤ <span>Sua biblioteca</span>
+                </button>
 
-/* POPUPS */
-let posicoes = ["top-left","top-right","bottom-left","bottom-right","center"];
-let iPos = 0;
+                <button class="nav-btn" data-view="favorites">
+                    ♡ <span>Favoritas</span>
+                </button>
 
-function criarPopup(txt){
-    let p = document.createElement("div");
-    p.className = "popup " + posicoes[iPos];
-    iPos = (iPos+1)%posicoes.length;
+            </nav>
 
-    p.innerHTML = `<h3>Sistema</h3><p>${txt}</p>`;
-    document.body.appendChild(p);
-}
+            <div class="side-section">
 
-/* LEVES */
-function iniciarLeves(){
-    let msgs=["Carregando...","Sincronizando...","Finalizando..."];
-    let i=0;
+                <div class="side-heading">SUA COLEÇÃO</div>
 
-    let t=setInterval(()=>{
-        if(i>=msgs.length){clearInterval(t);setTimeout(iniciarPesados,5000);return;}
-        criarPopup(msgs[i]); i++;
-    },2000);
-}
+                <button id="newPlaylistBtn" class="create-playlist">
+                    ＋ Criar playlist
+                </button>
 
-/* PESADOS */
-function iniciarPesados(){
-    let msgs=["Erro detectado","Arquivo corrompido","Falha crítica","Sistema instável"];
-    let i=0;
+                <div id="playlistList" class="playlist-list"></div>
 
-    let t=setInterval(()=>{
-        if(i>=msgs.length){clearInterval(t);iniciarHack();return;}
-        criarPopup(msgs[i]); i++;
-    },1500);
-}
+            </div>
 
-/* LIMPAR */
-function limpar(){
-    document.querySelectorAll(".popup").forEach(e=>e.remove());
-}
+            <div class="sidebar-note">
+                Sua música. Do seu jeito.
+            </div>
 
-/* POPUP FINAL */
-function popupFinal(){
-    let p=document.createElement("div");
-    p.className="popupFinal";
+        </aside>
 
-    let pos=[
-        {top:"2%",left:"2%"},
-        {top:"2%",right:"2%"},
-        {bottom:"2%",left:"2%"},
-        {bottom:"2%",right:"2%"},
-        {top:"40%",left:"2%"},
-        {top:"40%",right:"2%"}
-    ];
 
-    Object.assign(p.style,pos[Math.floor(Math.random()*pos.length)]);
-    p.innerHTML="ERRO CRÍTICO<br>SISTEMA INVADIDO";
+        <main class="main-area">
 
-    document.body.appendChild(p);
-}
+            <header class="topbar">
 
-/* HACK */
-function iniciarHack(){
-    limpar();
-    tela.style.display="none";
-    hack.style.display="flex";
+                <div class="top-arrows">
+                    <button>‹</button>
+                    <button>›</button>
+                </div>
 
-    let tempo=10;
+                <div class="top-actions">
 
-    for(let i=0;i<6;i++) popupFinal();
+                    <span class="connection">
+                        <i></i>
+                        Biblioteca neste dispositivo
+                    </span>
 
-    let caos=setInterval(popupFinal,300);
+                    <label class="import-btn">
 
-    let timer=setInterval(()=>{
-        timerFinal.innerText="00:"+String(tempo).padStart(2,'0');
-        tempo--;
+                        ＋ Adicionar músicas
 
-        if(tempo<0){
-            clearInterval(timer);
-            clearInterval(caos);
-            iniciarReset();
-        }
-    },1000);
-}
+                        <input
+                            id="fileInput"
+                            type="file"
+                            accept="audio/mpeg,audio/mp3,.mp3"
+                            multiple
+                            hidden
+                        >
 
-/* RESET */
-function iniciarReset(){
-    document.querySelectorAll(".popupFinal").forEach(e=>e.remove());
-    hack.style.display="none";
-    resetando.style.display="flex";
+                    </label>
 
-    setTimeout(()=>{
-        resetando.style.display="none";
-        final.style.display="flex";
-    },5000);
-}
+                </div>
 
-</script>
+            </header>
+
+
+            <section class="content">
+
+                <!-- INÍCIO -->
+
+                <div id="homeView" class="view active">
+
+                    <div class="hero">
+
+                        <div class="eyebrow">
+                            SEU ESPAÇO MUSICAL
+                        </div>
+
+                        <h1>
+                            Uma biblioteca<br>
+                            <em>só sua.</em>
+                        </h1>
+
+                        <p>
+                            Adicione suas músicas e ouça mesmo
+                            quando estiver sem internet.
+                        </p>
+
+                        <button class="primary-btn" id="heroImportBtn">
+                            ＋ Adicionar músicas
+                        </button>
+
+                    </div>
+
+
+                    <div class="section-head">
+
+                        <div>
+                            <div class="eyebrow">
+                                OUÇA NOVAMENTE
+                            </div>
+
+                            <h2>Adicionadas recentemente</h2>
+                        </div>
+
+                        <button class="text-btn" data-goto="library">
+                            Ver biblioteca
+                        </button>
+
+                    </div>
+
+
+                    <div id="recentGrid" class="music-grid"></div>
+
+
+                    <div class="empty-state" id="homeEmpty">
+
+                        <div class="empty-icon">♫</div>
+
+                        <h3>Sua coleção começa aqui</h3>
+
+                        <p>
+                            Adicione arquivos MP3 para montar
+                            sua biblioteca particular.
+                        </p>
+
+                        <button class="primary-btn" id="emptyImportBtn">
+                            Escolher músicas
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUSCAR -->
+
+                <div id="searchView" class="view">
+
+                    <div class="eyebrow">
+                        ENCONTRE SUA MÚSICA
+                    </div>
+
+                    <h1 class="page-title">Buscar</h1>
+
+                    <input
+                        id="searchInput"
+                        class="search-input"
+                        type="search"
+                        placeholder="O que você quer ouvir?"
+                    >
+
+                    <div id="searchResults" class="track-list"></div>
+
+                </div>
+
+
+                <!-- BIBLIOTECA -->
+
+                <div id="libraryView" class="view">
+
+                    <div class="eyebrow">
+                        SUA COLEÇÃO PARTICULAR
+                    </div>
+
+                    <h1 class="page-title">
+                        Sua biblioteca
+                    </h1>
+
+                    <p class="subtle">
+                        Suas músicas ficam guardadas nos dados
+                        privados deste aplicativo.
+                    </p>
+
+                    <div id="libraryTracks" class="track-list"></div>
+
+                    <div class="empty-state compact" id="libraryEmpty">
+
+                        <h3>Nenhuma música por enquanto</h3>
+
+                        <p>
+                            Use Adicionar músicas para importar seus MP3.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FAVORITAS -->
+
+                <div id="favoritesView" class="view">
+
+                    <div class="eyebrow">
+                        AS QUE VOCÊ MAIS GOSTA
+                    </div>
+
+                    <h1 class="page-title">
+                        Favoritas ♡
+                    </h1>
+
+                    <div id="favoriteTracks" class="track-list"></div>
+
+                    <div class="empty-state compact" id="favoritesEmpty">
+
+                        <h3>Suas favoritas aparecerão aqui</h3>
+
+                        <p>
+                            Toque no coração de uma música para
+                            guardá-la nesta lista.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PLAYLIST -->
+
+                <div id="playlistView" class="view">
+
+                    <div class="eyebrow">
+                        SUA PLAYLIST
+                    </div>
+
+                    <h1 class="page-title" id="playlistTitle">
+                        Playlist
+                    </h1>
+
+                    <div id="playlistTracks" class="track-list"></div>
+
+                    <div class="empty-state compact" id="playlistEmpty">
+
+                        <h3>Playlist vazia</h3>
+
+                        <p>
+                            Adicione músicas usando o menu de cada faixa.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- PLAYER INFERIOR -->
+
+    <footer class="player">
+
+        <div class="now-playing">
+
+            <div class="cover small-cover" id="currentCover">
+                ♫
+            </div>
+
+            <div class="now-text">
+
+                <strong id="currentTitle">
+                    Escolha uma música
+                </strong>
+
+                <span id="currentArtist">
+                    Sua biblioteca
+                </span>
+
+            </div>
+
+            <button id="currentFavorite" class="icon-btn">
+                ♡
+            </button>
+
+        </div>
+
+
+        <div class="player-center">
+
+            <div class="controls">
+
+                <button id="shuffleBtn" class="control-btn">
+                    ⤨
+                </button>
+
+                <button id="prevBtn" class="control-btn">
+                    |‹
+                </button>
+
+                <button id="playBtn" class="play-btn">
+                    ▶
+                </button>
+
+                <button id="nextBtn" class="control-btn">
+                    ›|
+                </button>
+
+                <button id="repeatBtn" class="control-btn">
+                    ↻
+                </button>
+
+            </div>
+
+
+            <div class="progress-row">
+
+                <span id="currentTime">0:00</span>
+
+                <input
+                    id="seekBar"
+                    type="range"
+                    min="0"
+                    max="1000"
+                    value="0"
+                >
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="player-right">
+
+            <span>♫</span>
+
+            <input
+                id="volumeBar"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.8"
+            >
+
+        </div>
+
+    </footer>
+
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
 
 </body>
+
 </html>
